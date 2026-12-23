@@ -1,10 +1,10 @@
-# Thay @member-a / @member-b / @member-c bằng username GitHub thật của từng người
-*                     @member-a
+# @kiendang151 (B) là người tạo repo; thay @member-a và @member-c bằng username GitHub thật của 2 bạn còn lại
+*                     @kiendang151
 /src/data/            @member-a
 /src/preprocessing/   @member-a
-/src/models/          @member-b
-/src/training/        @member-b
-/src/inference/       @member-b
-/app/                 @member-b
+/src/models/          @kiendang151
+/src/training/        @kiendang151
+/src/inference/       @kiendang151
+/app/                 @kiendang151
 /src/evaluation/      @member-c
 /src/extension/       @member-c

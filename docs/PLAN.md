@@ -1,7 +1,6 @@
-# Kế hoạch đồ án: Ứng dụng nhận dạng tiền tệ Việt Nam qua ảnh (bản 2)
+# Kế hoạch đồ án: Ứng dụng nhận dạng tiền tệ Việt Nam qua ảnh
 
-> **Phạm vi bản này:** **không tính phần giao diện (web app Streamlit/Gradio)**. Khối lượng công việc chỉ gồm: Dữ liệu → Tiền xử lý → Huấn luyện → Đánh giá → Tính năng mở rộng → Báo cáo.
-> **Nhóm:** A (bạn), B, C · **Thời lượng giả định:** 10 tuần
+> **Nhóm:** A, **B (bạn – `@kiendang151`, Repo Owner)**, C · **Thời lượng giả định:** 10 tuần
 > **Bài toán:** Image Classification, 9 lớp mệnh giá (1k, 2k, 5k, 10k, 20k, 50k, 100k, 200k, 500k) + lớp mở rộng.
 
 > [!NOTE]
@@ -63,12 +62,12 @@ Nguyên tắc: mỗi người sở hữu **một trục kỹ thuật riêng**, g
 
 ### 2.1. Tổng quan vai trò
 
-| | **A – Bạn** | **B** | **C** |
+| | **A** | **B – Bạn (`@kiendang151`)** | **C** |
 |---|---|---|---|
-| **Vai trò** | Team Lead + Data & Preprocessing Engineer | ML Engineer (Modeling & Training) | Evaluation & Research Engineer |
-| **Sở hữu** | `src/data/`, `src/preprocessing/` | `src/models/`, `src/training/`, `src/inference/` | `src/evaluation/`, `src/extension/` |
-| **Trục chính** | Dữ liệu, làm sạch, augmentation, OpenCV | Train baseline + transfer learning, tối ưu | Đánh giá, độ bền, calibration, mở rộng |
-| **Báo cáo** | Giới thiệu, Dữ liệu & Tiền xử lý, Kết luận, ghép bản cuối | Cơ sở lý thuyết, Phương pháp huấn luyện | Thực nghiệm & Đánh giá, Mở rộng |
+| **Vai trò** | Team Lead + Data & Preprocessing | Modeling, Training & Web App (Repo Owner) | Evaluation & Research Engineer |
+| **Sở hữu** | `src/data/`, `src/preprocessing/` | `src/models/`, `src/training/`, `src/inference/`, `app/` | `src/evaluation/`, `src/extension/` |
+| **Trục chính** | Dữ liệu, làm sạch, augmentation, OpenCV | Train baseline + transfer learning, `predictor.py`, Streamlit app | Đánh giá, độ bền, calibration, mở rộng |
+| **Báo cáo** | Giới thiệu, Dữ liệu & Tiền xử lý, Kết luận, ghép bản cuối | Cơ sở lý thuyết, Phương pháp huấn luyện & Ứng dụng | Thực nghiệm & Đánh giá, Mở rộng |
 
 ### 2.2. Chi tiết nhiệm vụ & Deliverables
 
@@ -92,7 +91,7 @@ Nguyên tắc: mỗi người sở hữu **một trục kỹ thuật riêng**, g
 - Bộ `data/real_world_test/` có nhãn
 - Báo cáo cuối + slide
 
-#### 👤 B — Modeling & Training
+#### 👤 B — Modeling, Training & Web App (Bạn – `@kiendang151`)
 
 **Nhiệm vụ**
 1. Training loop chuẩn `train.py`: config YAML, seed, checkpoint, early stopping, scheduler (cosine/OneCycle), mixed precision, log TensorBoard/W&B.
