@@ -20,8 +20,8 @@ Chi tiết kế hoạch: [docs/PLAN.md](docs/PLAN.md) · Quy trình làm việc:
 ## 🚀 Cài đặt
 
 ```bash
-git clone https://github.com/<your-username>/vn-currency-recognition.git
-cd vn-currency-recognition
+git clone https://github.com/kiendang151/VietnameseCurrencyRecognitionApplication.git
+cd VietnameseCurrencyRecognitionApplication
 python -m venv .venv
 # Windows: .venv\Scripts\activate   |   Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
