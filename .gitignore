@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data (chỉ commit splits)
+data/**
+!data/**/
+!data/**/.gitkeep
+!data/splits/*.csv
+
+# Models & logs
+models/*
+!models/.gitkeep
+runs/
+wandb/
+lightning_logs/
+*.pt
+*.pth
+*.onnx
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
