@@ -66,8 +66,8 @@ st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 
 @st.cache_resource(show_spinner="Đang tải mô hình...")
-def load_real_predictor(weights_path: str, reject_threshold: float) -> Predictor:
-    return Predictor(weights_path=weights_path, device="cpu", reject_threshold=reject_threshold)
+def load_real_predictor(weights_path: str) -> Predictor:
+    return Predictor(weights_path=weights_path, device="cpu")
 
 
 def render_sidebar() -> dict:
@@ -97,6 +97,11 @@ def render_sidebar() -> dict:
         step=0.05,
         help="Nếu xác suất cao nhất thấp hơn ngưỡng này, hệ thống sẽ cảnh báo không chắc chắn.",
     )
+    use_tta = st.sidebar.checkbox(
+        "Bật TTA (xoay 0° / 180°)",
+        value=False,
+        help="Trung bình xác suất trên ảnh gốc và ảnh xoay 180° (không lật gương).",
+    )
 
     enable_quality = st.sidebar.checkbox("Kiểm tra chất lượng ảnh (mờ / sáng)", value=True)
     blur_thresh, dark_thresh, bright_thresh = 100.0, 40.0, 230.0
@@ -114,6 +119,7 @@ def render_sidebar() -> dict:
         "weights_path": selected_path,
         "use_mock": use_mock,
         "reject_threshold": reject_threshold,
+        "use_tta": use_tta,
         "enable_quality": enable_quality,
         "blur_thresh": blur_thresh,
         "dark_thresh": dark_thresh,
@@ -151,9 +157,9 @@ def run_prediction(image: np.ndarray, cfg: dict) -> tuple[dict | None, str | Non
         return predictor.predict(image), "Đang hiển thị kết quả **mô phỏng** (chưa nạp model thật)."
 
     try:
-        predictor = load_real_predictor(str(cfg["weights_path"]), cfg["reject_threshold"])
+        predictor = load_real_predictor(str(cfg["weights_path"]))
         predictor.reject_threshold = cfg["reject_threshold"]
-        return predictor.predict(image), None
+        return predictor.predict(image, use_tta=cfg["use_tta"]), None
     except NotImplementedError:
         predictor = MockPredictor(reject_threshold=cfg["reject_threshold"])
         return (
