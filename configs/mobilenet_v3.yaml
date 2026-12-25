@@ -1,0 +1,29 @@
+experiment_name: mobilenetv3_large
+seed: 42
+
+data:
+  splits_dir: data/splits
+  img_size: 224
+  batch_size: 32
+  num_workers: 2
+
+model:
+  name: mobilenetv3_large_100  # timm model name (nhẹ, chạy nhanh trên CPU)
+  pretrained: true
+  num_classes: 9
+
+train:
+  epochs: 30
+  optimizer: adamw
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler: cosine
+  loss: cross_entropy
+  label_smoothing: 0.1
+  freeze_backbone_epochs: 3
+  early_stopping_patience: 5
+  amp: true
+
+output:
+  checkpoint_dir: models
+  log_dir: runs
