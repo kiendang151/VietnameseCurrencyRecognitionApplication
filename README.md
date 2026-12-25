@@ -11,9 +11,9 @@
 
 | Thành viên | Vai trò | Sở hữu thư mục |
 |---|---|---|
-| A HoangGiaKiet1505| Data & Preprocessing | `src/data/`, `src/preprocessing/` |
-| **B (`@kiendang151` - Repo Owner)** | Modeling & Training + Web App | `src/models/`, `src/training/`, `src/inference/`, `app/` |
-| C | Evaluation, Robustness & Extension | `src/evaluation/`, `src/extension/` |
+| HoangGiaKiet1505 | Data & Preprocessing | `src/data/`, `src/preprocessing/` |
+| ** (`@kiendang151` - Repo Owner)** | Modeling & Training + Web App | `src/models/`, `src/training/`, `src/inference/`, `app/` |
+| vodohoangviet | Evaluation, Robustness & Extension | `src/evaluation/`, `src/extension/` |
 
 Chi tiết kế hoạch: [docs/PLAN.md](docs/PLAN.md) · Quy trình làm việc: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)
 
