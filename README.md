@@ -11,7 +11,7 @@
 
 | Thành viên | Vai trò | Sở hữu thư mục |
 |---|---|---|
-| A | Data & Preprocessing | `src/data/`, `src/preprocessing/` |
+| A HoangGiaKiet1505| Data & Preprocessing | `src/data/`, `src/preprocessing/` |
 | **B (`@kiendang151` - Repo Owner)** | Modeling & Training + Web App | `src/models/`, `src/training/`, `src/inference/`, `app/` |
 | C | Evaluation, Robustness & Extension | `src/evaluation/`, `src/extension/` |
 
