@@ -22,6 +22,21 @@ def test_create_model_baseline():
     assert isinstance(model, BaselineCNN)
 
 
+def test_create_timm_models_from_configs():
+    configs = [
+        "configs/efficientnet_b0.yaml",
+        "configs/resnet50.yaml",
+        "configs/mobilenet_v3.yaml",
+    ]
+    for path in configs:
+        cfg = load_config(path)
+        cfg["model"]["pretrained"] = False
+        model = create_model(cfg)
+        x = torch.randn(1, 3, cfg["data"]["img_size"], cfg["data"]["img_size"])
+        out = model(x)
+        assert out.shape == (1, 9)
+
+
 def test_early_stopping():
     es = EarlyStopping(patience=2, mode="max", min_delta=0.01)
     assert es.step(0.50) == (True, False)
