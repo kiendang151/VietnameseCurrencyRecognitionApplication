@@ -9,11 +9,14 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
-# Data (chỉ commit splits)
+# Data (commit splits và raw images qua Git LFS)
 data/**
 !data/**/
 !data/**/.gitkeep
 !data/splits/*.csv
+!data/raw/*.jpg
+!data/raw/*.jpeg
+!data/raw/*.png
 
 # Models & logs
 models/*
