@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 import pandas as pd
@@ -7,19 +8,28 @@ from src.data.dataset import CurrencyDataset
 from src.data.transforms import get_eval_transforms
 
 
+
 def test_split_csv_counts():
-    expected = {
-        "train": 463,
-        "val": 100,
-        "test": 96,
+    expected_total = 2621
+    expected_splits = {
+        "train": 1831,
+        "val": 395,
+        "test": 395,
     }
 
-    for split, count in expected.items():
+    total = 0
+
+    for split, count in expected_splits.items():
         csv_path = Path("data/splits") / f"{split}.csv"
         df = pd.read_csv(csv_path)
 
         assert len(df) == count
         assert set(df.columns) == {"filepath", "label", "source"}
+
+        total += len(df)
+
+    assert total == expected_total
+
 
 
 def test_split_images_exist():
@@ -54,3 +64,10 @@ def test_currency_dataset_sample():
     assert image.dtype == torch.float32
     assert isinstance(label, int)
     assert 0 <= label <= 8
+
+
+def test_both_data_sources_present():
+    df = pd.read_csv("data/splits/train.csv")
+
+    assert "kaggle" in set(df["source"])
+    assert "dataset_b" in set(df["source"])
