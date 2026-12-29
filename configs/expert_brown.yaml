@@ -1,0 +1,20 @@
+# [C] E2 expert 10000 <-> 200000 (dùng tương tự cho brown/small, chỉ đổi experiment_name)
+experiment_name: expert_brown
+seed: 42
+data:
+  img_size: 384
+  batch_size: 16
+  num_workers: 2
+model:
+  name: efficientnet_b0
+  pretrained: true
+train:
+  epochs: 20
+  optimizer: adamw
+  lr: 2.0e-4
+  weight_decay: 1.0e-4
+  scheduler: cosine
+  loss: cross_entropy
+  label_smoothing: 0.05
+  freeze_backbone_epochs: 2
+  early_stopping_patience: 5
